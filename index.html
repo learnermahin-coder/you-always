@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7f8">
+<title>You Always ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap');
+:root{--ink:#634b56;--muted:#9c808b;--pink:#d98eaa;--rose:#b86d88;--paper:#fffaf8;--line:#f0dce2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff7f8;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+main{min-height:100svh;display:grid;place-items:center;padding:25px 15px;position:relative;isolation:isolate}
+main:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 18% 12%,#fbe4eb 0,transparent 38%),radial-gradient(ellipse at 82% 88%,#f8e5df 0,transparent 35%),#fff8f7}
+main:after{content:"";position:fixed;inset:11px;border:1px solid #efdce2;border-radius:18px;pointer-events:none;z-index:-1}
+.card{width:min(100%,720px);min-height:540px;background:rgba(255,252,250,.9);border:1px solid #f1e0e4;border-radius:10px;box-shadow:0 24px 80px #9b65701a;padding:clamp(25px,6vw,58px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hidden{display:none!important}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#b18a98;margin-bottom:18px}
+h1,h2,.script{font-family:'Cormorant Garamond',serif;font-weight:500}
+h1{font-size:clamp(45px,8vw,72px);line-height:.98;margin:0 0 15px;color:#936477;font-style:italic}
+h2{font-size:clamp(35px,6vw,51px);line-height:1.04;margin:0 0 12px;color:#936477;font-style:italic}
+p{color:#987f88;line-height:1.8;font-size:13px;max-width:460px}
+button{border:0;cursor:pointer;font:500 12px 'DM Sans',sans-serif;letter-spacing:.08em}
+.primary{margin-top:23px;padding:14px 29px;border-radius:99px;background:#bd7d96;color:white;box-shadow:0 8px 22px #bd7d9638;transition:.25s}
+.primary:hover{transform:translateY(-2px);background:#a96682}.ghost{background:transparent;color:#a7788b;padding:12px}
+.heart{font-size:36px;color:#d995ad;margin:8px 0 18px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}
+.field{width:min(100%,260px);border:1px solid #e9cbd5;background:#fffafa;border-radius:9px;padding:13px 16px;text-align:center;letter-spacing:.35em;color:#835c6c;font-size:18px;outline:none}
+.field:focus{border-color:#c7839e;box-shadow:0 0 0 3px #f6e5eb}.error{height:18px;color:#b45f78;font-size:11px;margin-top:8px}
+.tiny{font-size:10px;color:#b69ba5;margin-top:20px}
+.gift-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:min(100%,440px);margin-top:26px}
+.gift{background:#fff8f8;border:1px solid #efdce2;border-radius:13px;padding:20px 12px;min-height:116px;color:#916778;transition:.25s}
+.gift:hover{transform:translateY(-4px);box-shadow:0 10px 24px #a66c7b1a}.gift .emoji{display:block;font-size:29px;margin-bottom:10px}.gift small{font-size:10px;letter-spacing:.1em}
+#bouquetStage{width:100%;height:290px;position:relative;margin:8px auto 12px;overflow:hidden}
+.bloom{position:absolute;left:50%;top:46%;width:70px;height:70px;transform:translate(-50%,-50%) scale(0);animation:bloomIn 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+.bloom .p{position:absolute;width:25px;height:42px;left:22px;top:0;border-radius:80% 80% 45% 45%;transform-origin:50% 100%;background:linear-gradient(145deg,#ffe0e9,#d77f9f 80%);box-shadow:inset -3px -4px 8px #a94f7330}
+.bloom .p:nth-child(1){transform:rotate(0deg)}.bloom .p:nth-child(2){transform:rotate(45deg)}.bloom .p:nth-child(3){transform:rotate(90deg)}.bloom .p:nth-child(4){transform:rotate(135deg)}.bloom .p:nth-child(5){transform:rotate(180deg)}.bloom .p:nth-child(6){transform:rotate(225deg)}.bloom .p:nth-child(7){transform:rotate(270deg)}.bloom .p:nth-child(8){transform:rotate(315deg)}
+.bloom:after{content:"";position:absolute;left:29px;top:29px;width:13px;height:13px;border-radius:50%;background:#efc477;box-shadow:0 0 0 3px #f8dfa7}
+@keyframes bloomIn{0%{transform:translate(-50%,-50%) scale(0) rotate(-70deg);opacity:0}75%{transform:translate(-50%,-50%) scale(1.15) rotate(8deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+.bloom:nth-child(1){left:50%;top:48%}.bloom:nth-child(2){left:28%;top:36%}.bloom:nth-child(3){left:72%;top:36%}.bloom:nth-child(4){left:18%;top:65%}.bloom:nth-child(5){left:82%;top:65%}.bloom:nth-child(6){left:39%;top:19%}.bloom:nth-child(7){left:61%;top:19%}.bloom:nth-child(8){left:39%;top:76%}.bloom:nth-child(9){left:61%;top:76%}.bloom:nth-child(10){left:8%;top:43%}.bloom:nth-child(11){left:92%;top:43%}
+.bouquet-title{opacity:0;animation:fadeUp 1s ease 2.1s forwards}@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.photo-section{width:100%;padding:6px 0 12px}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:24px 0}
+.photo{background:white;padding:7px 7px 23px;box-shadow:0 6px 20px #704a551c;border:1px solid #f0e6e7;transform:rotate(var(--r));transition:transform .3s}
+.photo:hover{transform:rotate(0) translateY(-4px)}.photo img{width:100%;height:clamp(170px,28vw,260px);object-fit:cover;display:block}.photo:nth-child(3n) img{height:clamp(190px,31vw,285px)}
+.photo span{display:block;font:italic 16px 'Cormorant Garamond',serif;color:#a17c89;padding-top:9px}
+.note-section{width:100%;border-top:1px solid #f0dce2;padding:38px 0 8px;margin-top:18px;scroll-margin-top:20px}
+.letter{font:italic 19px/1.8 'Cormorant Garamond',serif;color:#846674;text-align:left;white-space:pre-line;background:#fff9f7;border:1px solid #f0e0e3;padding:clamp(20px,5vw,30px);width:100%;margin:18px 0}
+.final-line{font-size:clamp(32px,6vw,49px);font-style:italic;line-height:1.2}
+.float{position:fixed;bottom:-30px;color:#e4a8bc;opacity:.48;animation:rise linear infinite;pointer-events:none;z-index:-1}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.music-hint{font-size:10px;color:#b69ba5;margin-top:9px;min-height:15px}
+@media(max-width:520px){.card{min-height:520px;padding:28px 19px}.photo-grid{gap:10px}.photo{padding:6px 6px 19px}.photo img{height:160px}.photo:nth-child(3n) img{height:180px}.gift-row{gap:8px}.gift{padding:16px 7px;min-height:105px}#bouquetStage{height:245px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="intro">
+  <div class="eyebrow">a little something for you</div><div class="heart">♡</div>
+  <h1>I miss youu,<br>dear.</h1>
+  <p>Some people stay on your mind, no matter how far away they are.</p>
+  <button class="primary" onclick="startExperience()">Really? <span>♡</span></button>
+  <div class="tiny">made with a little love</div>
+</section>
+
+<section class="card hidden" id="question">
+  <div class="eyebrow">just one little question</div><h2>Of course,<br>my dear.</h2>
+  <p>There's a little secret waiting for you.</p><div class="heart">♡</div>
+  <input class="field" id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Secret password">
+  <div class="error" id="error"></div>
+  <button class="primary" onclick="unlock()">Unlock my little world</button>
+  <button class="ghost" onclick="show('intro')">go back</button>
+</section>
+
+<section class="card hidden" id="flowers">
+  <div class="eyebrow">a little garden, just for you</div>
+  <div id="bouquetStage" aria-label="A bouquet of pink flowers blooming">
+    <div class="bloom" style="--d:.1s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:.35s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:.5s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:.65s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:.8s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:.95s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:1.1s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:1.25s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:1.4s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:1.55s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="bloom" style="--d:1.7s"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+  </div>
+  <h2 class="bouquet-title">A whole garden for you.</h2>
+  <p class="bouquet-title">If I could, I'd send you all the flowers in the world.</p>
+  <button class="primary bouquet-title" onclick="show('gifts')">There's more for you ♡</button>
+</section>
+
+<section class="card hidden" id="gifts">
+  <div class="eyebrow">two little things, just for you</div><h2>Pick a little gift.</h2>
+  <p>Take a look at your photos, or read the little note below.</p>
+  <div class="gift-row">
+    <button class="gift" onclick="document.getElementById('photos').scrollIntoView({behavior:'smooth'})"><span class="emoji">📷</span><small>YOUR PHOTOS</small></button>
+    <button class="gift" onclick="document.getElementById('note').scrollIntoView({behavior:'smooth'})"><span class="emoji">💌</span><small>A LITTLE NOTE</small></button>
+  </div>
+  <button class="primary" onclick="show('memory')">Open everything ♡</button>
+</section>
+
+<section class="card hidden" id="memory" style="display:block;text-align:center">
+  <div class="photo-section" id="photos">
+    <div class="eyebrow">a little photo corner</div><h2>Just you.</h2>
+    <p>A few moments I wanted to keep close.</p>
+    <div class="photo-grid">
+      <div class="photo" style="--r:-2deg"><img src="assets/photo-1.png" alt="A favourite photo"><span>a lovely moment ♡</span></div>
+      <div class="photo" style="--r:2deg"><img src="assets/photo-2.png" alt="A favourite photo"><span>you, being you</span></div>
+      <div class="photo" style="--r:1deg"><img src="assets/photo-3.png" alt="A favourite photo"><span>little sunshine</span></div>
+      <div class="photo" style="--r:-2deg"><img src="assets/photo-4.jpg" alt="A favourite photo"><span>one to remember</span></div>
+      <div class="photo" style="--r:2deg"><img src="assets/photo-5.png" alt="A favourite photo"><span>always in my thoughts</span></div>
+      <div class="photo" style="--r:-1deg"><img src="assets/photo-6.png" alt="A favourite photo"><span>you always ♡</span></div>
+    </div>
+  </div>
+  <div class="note-section" id="note">
+    <div class="eyebrow">a note from me to you</div><h2>Dear you,</h2>
+    <div class="letter">I don't always know how to put feelings into words, but I wanted you to know this:
+
+Even on the busiest days, you cross my mind. Sometimes it's a song, a little moment, or absolutely nothing at all that reminds me of you.
+
+I hope this little page makes you smile. You deserve all the soft, beautiful things.
+
+With care,
+someone who misses you ♡</div>
+  </div>
+  <div class="final-line script">You Always. ♡</div>
+  <p>Sending you a little warmth, wherever you are.</p>
+  <button class="ghost" onclick="show('gifts')">back to little gifts</button>
+</section>
+</main>
+
+<script>
+// Add your chosen MP3 file as assets/background-music.mp3.
+// Browsers block sound autoplay until the visitor taps; music starts on the first tap.
+const MUSIC_FILE = 'assets/background-music.mp3';
+let bgAudio = null, musicStarted = false;
+function startExperience(){
+  startMusic();
+  show('question');
+}
+function startMusic(){
+  if(musicStarted) return;
+  bgAudio = new Audio(MUSIC_FILE);
+  bgAudio.loop = true;
+  bgAudio.volume = 0.28;
+  bgAudio.play().then(()=>{musicStarted=true}).catch(()=>{musicStarted=false});
+}
+function show(id){
+  document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function unlock(){
+  const v=document.getElementById('pass').value;
+  if(v==='1407'){
+    document.getElementById('error').textContent='';
+    show('flowers');
+    setTimeout(()=>show('gifts'),5200);
+  }else{
+    document.getElementById('error').textContent='Not quite… try the little secret again ♡';
+    document.getElementById('pass').value='';
+  }
+}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+for(let i=0;i<15;i++){
+  let s=document.createElement('span');s.className='float';s.textContent=Math.random()>.5?'♡':'✿';
+  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(12+Math.random()*14)+'s';
+  s.style.animationDelay=(-Math.random()*24)+'s';s.style.fontSize=(12+Math.random()*18)+'px';document.body.appendChild(s);
+}
+</script>
+</body></html>
